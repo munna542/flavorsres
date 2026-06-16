@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavors Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Flavors</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" id="adminLoginBtn">Admin</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Login Modal -->
+    <div class="admin-modal" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+                <button class="close-modal" id="closeAdminModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminEmail">Admin Email</label>
+                        <input type="email" id="adminEmail" placeholder="Enter admin email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Hidden by default) -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2><i class="fas fa-user-shield"></i> Admin Panel</h2>
+            <button class="btn btn-outline" id="logoutBtn">Logout</button>
+        </div>
+        <div class="admin-container">
+            <div class="admin-sidebar">
+                <div class="admin-user">
+                    <div class="admin-avatar">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <h3>Restaurant Admin</h3>
+                    <p id="adminEmailDisplay">admin@flavors.com</p>
+                </div>
+                <ul class="admin-menu">
+                    <li><a href="#admin-dashboard" class="admin-menu-item active"><i class="fas fa-tachometer-alt"></i>
+                            Dashboard</a></li>
+                    <li><a href="#admin-menu" class="admin-menu-item"><i class="fas fa-utensils"></i> Manage Menu</a>
+                    </li>
+                    <!-- <li><a href="#admin-deals" class="admin-menu-item"><i class="fas fa-tag"></i> Today's Deals</a></li> -->
+                    <!-- <li><a href="#admin-reviews" class="admin-menu-item"><i class="fas fa-star"></i> Customer
+                            Reviews</a></li> -->
+                </ul>
+            </div>
+            <div class="admin-content">
+                <!-- Dashboard Section -->
+                <div id="admin-dashboard" class="admin-section active">
+                    <h3><i class="fas fa-tachometer-alt"></i> Dashboard</h3>
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="totalMenuItems">0</h4>
+                                <p>Menu Items</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tag"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="totalDeals">0</h4>
+                                <p>Today's Deals</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="totalReviews">0</h4>
+                                <p>Customer Reviews</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="cartItemsCount">0</h4>
+                                <p>Items in Cart</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" id="addNewMenuItemBtn">
+                            <i class="fas fa-plus"></i> Add New Menu Item
+                        </button>
+                        <button class="btn btn-outline" id="refreshDataBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manage Menu Section -->
+                <div id="admin-menu" class="admin-section">
+                    <h3><i class="fas fa-utensils"></i> Manage Menu Items</h3>
+                    <div class="admin-section-header">
+                        <button class="btn btn-primary" id="addMenuItemBtn">
+                            <i class="fas fa-plus"></i> Add New Item
+                        </button>
+                    </div>
+                    <div class="menu-items-admin" id="menuItemsAdmin">
+                        <!-- Menu items will be loaded here -->
+                        <div class="loading">Loading menu items...</div>
+                    </div>
+                </div>
+
+                <!-- Add Menu Item Modal -->
+                <div class="add-menu-modal" id="addMenuItemModal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Add New Menu Item</h2>
+                            <button class="close-modal" id="closeAddMenuModal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addMenuItemForm">
+                                <div class="form-group">
+                                    <label for="itemTitle">Item Title *</label>
+                                    <input type="text" id="itemTitle" placeholder="Enter item title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="itemDescription">Description *</label>
+                                    <textarea id="itemDescription" placeholder="Enter item description" rows="3"
+                                        required></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="itemPrice">Price ($) *</label>
+                                        <input type="number" id="itemPrice" placeholder="0.00" step="0.01" min="0"
+                                            required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="itemCategory">Category *</label>
+                                        <select id="itemCategory" required>
+                                            <option value="">Select Category</option>
+                                            <option value="appetizers">Appetizers</option>
+                                            <option value="main-courses">Main Courses</option>
+                                            <option value="seafood">Seafood Specialties</option>
+                                            <option value="desserts">Desserts</option>
+                                            <option value="beverages">Beverages</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="itemImage">Image URL *</label>
+                                    <input type="url" id="itemImage" placeholder="https://example.com/image.jpg">
+                                    <small class="form-help">Use Unsplash or similar image hosting service</small>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline" id="cancelAddMenuItem">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Add Menu Item</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Deals Section -->
+                <div id="admin-deals" class="admin-section">
+                    <h3><i class="fas fa-tag"></i> Manage Today's Deals</h3>
+                    <div class="admin-section-header">
+                        <button class="btn btn-primary" id="addDealBtn">
+                            <i class="fas fa-plus"></i> Add New Deal
+                        </button>
+                    </div>
+                    <div class="deals-admin" id="dealsAdmin">
+                        <!-- Deals will be loaded here -->
+                        <div class="loading">Loading deals...</div>
+                    </div>
+                </div>
+
+                <!-- Customer Reviews Section -->
+                <div id="admin-reviews" class="admin-section">
+                    <h3><i class="fas fa-star"></i> Manage Customer Reviews</h3>
+                    <div class="admin-section-header">
+                        <button class="btn btn-primary" id="addReviewBtn">
+                            <i class="fas fa-plus"></i> Add New Review
+                        </button>
+                    </div>
+                    <div class="reviews-admin" id="reviewsAdmin">
+                        <!-- Reviews will be loaded here -->
+                        <div class="loading">Loading reviews...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Savor the Flavors of Excellence</h1>
+                    <p class="hero-subtitle">Experience culinary artistry with our handcrafted dishes made from the
+                        finest local ingredients.</p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-primary">View Our Menu</a>
+                        <!-- <a href="#reservation" class="btn btn-outline">Book a Table</a> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Deals Section -->
+        <section class="deals-section">
+            <div class="container">
+                <h2 class="section-title">Today's Special Deals</h2>
+                <div class="deals-container" id="dealsContainer">
+                    <!-- Deals will be loaded from JSON -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews Section -->
+        <section class="reviews-section" id="reviews">
+            <div class="container">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <div class="reviews-container">
+                    <div class="reviews-wrapper" id="reviewsWrapper">
+                        <!-- Reviews will be loaded from JSON -->
+                    </div>
+                    <div class="reviews-controls">
+                        <button class="review-btn prev-btn" id="prevReview">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="review-btn next-btn" id="nextReview">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Preview Section -->
+        <section class="menu-preview" id="menu">
+            <div class="container">
+                <div class="menu-preview-header">
+                    <h2 class="section-title">Our Exquisite Menu</h2>
+                    <p>Discover our culinary creations crafted with passion and the freshest ingredients.</p>
+                </div>
+                <div class="menu-categories" id="menuCategories">
+                    <!-- Categories will be loaded from JSON -->
+                </div>
+                <div class="menu-items-grid" id="menuItems">
+                    <!-- Menu items will be loaded from JSON -->
+                </div>
+                <div class="view-full-menu">
+                    <button class="btn btn-primary" id="viewFullMenu">View Full Menu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full Menu Modal -->
+        <div class="full-menu-modal" id="fullMenuModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Our Full Menu</h2>
+                    <button class="close-modal" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="full-menu-categories" id="fullMenuCategories">
+                        <!-- Full menu categories will be loaded from JSON -->
+                    </div>
+                    <div class="full-menu-items" id="fullMenuItems">
+                        <!-- Full menu items will be loaded from JSON -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer" id="contact">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-info">
+                        <a href="#" class="footer-logo">Flavors</a>
+                        <p class="footer-description">A culinary destination where flavors come alive. We're committed
+                            to providing an exceptional dining experience with locally sourced ingredients and
+                            innovative recipes.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#menu">Our Menu</a></li>
+                            <li><a href="#reviews">Reviews</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-contact">
+                        <h4>Contact Us</h4>
+                        <div class="contact-info">
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Gourmet Avenue, Dhaka</p>
+                            <p><i class="fas fa-phone"></i> 01823-458767</p>
+                            <p><i class="fas fa-envelope"></i> info@flavorsrestaurant.com</p>
+                            <p><i class="fas fa-clock"></i> Mon-Sun: 11:00 AM - 11:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2023 Flavors Restaurant. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- src -->
+    <script src="script.js"></script>
+</body>
+
+</html>

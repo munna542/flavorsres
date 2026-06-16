@@ -1,0 +1,131 @@
+{
+  "todayDeals": [
+    {
+      "id": 1,
+      "title": "Grilled Salmon Steak",
+      "description": "Fresh Atlantic salmon with lemon butter sauce, served with seasonal vegetables and mashed potatoes.",
+      "originalPrice": 24.99,
+      "discountedPrice": 19.99,
+      "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+      "badge": "Today's Special"
+    },
+    {
+      "id": 2,
+      "title": "Truffle Mushroom Risotto",
+      "description": "Creamy Arborio rice with wild mushrooms, black truffle, and Parmesan cheese.",
+      "originalPrice": 18.99,
+      "discountedPrice": 14.99,
+      "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+      "badge": "Chef's Pick"
+    },
+    {
+      "id": 3,
+      "title": "Chocolate Lava Cake",
+      "description": "Warm chocolate cake with a molten center, served with vanilla ice cream and fresh berries.",
+      "originalPrice": 9.99,
+      "discountedPrice": 7.99,
+      "image": "https://images.unsplash.com/photo-1624353365286-3f8d62dadadf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+      "badge": "Sweet Deal"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "text": "Absolutely fantastic dining experience! The food was exquisite, and the service was impeccable. The grilled salmon special was cooked to perfection.",
+      "author": "Michael Johnson",
+      "role": "Food Critic",
+      "rating": 5,
+      "avatar": "MJ"
+    },
+    {
+      "id": 2,
+      "text": "I've been to many fine dining restaurants, but Flavors truly stands out. The attention to detail in every dish is remarkable. The truffle risotto is a must-try!",
+      "author": "Sarah Williams",
+      "role": "Regular Customer",
+      "rating": 5,
+      "avatar": "SW"
+    },
+    {
+      "id": 3,
+      "text": "Celebrated our anniversary here and it was perfect. Romantic ambiance, delicious food, and the staff made us feel special. We'll definitely be back!",
+      "author": "David & Emma Chen",
+      "role": "First-time Visitors",
+      "rating": 5,
+      "avatar": "DC"
+    },
+    {
+      "id": 4,
+      "text": "The chocolate lava cake is the best dessert I've ever had! The entire meal from appetizer to dessert was incredible. Highly recommend this restaurant!",
+      "author": "Jessica Parker",
+      "role": "Dessert Lover",
+      "rating": 5,
+      "avatar": "JP"
+    }
+  ],
+  "menuItems": [
+    {
+      "id": 1,
+      "title": "Bruschetta Trio",
+      "description": "Three varieties: classic tomato & basil, mushroom & truffle, and goat cheese & honey.",
+      "price": 12.99,
+      "category": "appetizers",
+      "image": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 2,
+      "title": "Calamari Fritti",
+      "description": "Crispy fried calamari served with lemon aioli and marinara sauce.",
+      "price": 14.99,
+      "category": "appetizers",
+      "image": "https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 3,
+      "title": "Filet Mignon",
+      "description": "8oz grass-fed beef tenderloin with red wine reduction, roasted potatoes, and asparagus.",
+      "price": 32.99,
+      "category": "main-courses",
+      "image": "https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 4,
+      "title": "Herb-Crusted Rack of Lamb",
+      "description": "New Zealand lamb with rosemary garlic crust, mint jus, and seasonal vegetables.",
+      "price": 36.99,
+      "category": "main-courses",
+      "image": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 5,
+      "title": "Lobster Thermidor",
+      "description": "Fresh Maine lobster with creamy mushroom sauce, gratinated with Parmesan cheese.",
+      "price": 42.99,
+      "category": "seafood",
+      "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 6,
+      "title": "Seafood Paella",
+      "description": "Spanish-style rice with shrimp, mussels, clams, calamari, and saffron.",
+      "price": 28.99,
+      "category": "seafood",
+      "image": "https://images.unsplash.com/photo-1559715745-e1b33a271c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 7,
+      "title": "Tiramisu",
+      "description": "Classic Italian dessert with layers of coffee-soaked ladyfingers and mascarpone cream.",
+      "price": 9.99,
+      "category": "desserts",
+      "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": 8,
+      "title": "Crème Brûlée",
+      "description": "Vanilla bean custard with a caramelized sugar top, served with fresh berries.",
+      "price": 8.99,
+      "category": "desserts",
+      "image": "https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+    }
+  ]
+}
